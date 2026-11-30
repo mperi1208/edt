@@ -1,6 +1,6 @@
 {
-  "checkedAt" : "2026-11-27T10:32:06Z",
-  "fetchedAt" : "2026-11-27T10:32:06Z",
+  "checkedAt" : "2026-11-30T09:53:55Z",
+  "fetchedAt" : "2026-11-30T09:53:55Z",
   "rangeEnd" : "2027-08-31",
   "rangeStart" : "2026-09-01",
   "sessions" : [
@@ -1868,6 +1868,18 @@
       "moduleName" : "Inférence statistique et théorie de l'apprentissage",
       "site" : "JOLIOT- CURIE",
       "start" : "2026-12-01T11:20:00",
+      "title" : "Inférence statistique et théorie de l'apprentissage"
+    },
+    {
+      "category" : "CM/TD",
+      "end" : "2026-12-01T15:20:00",
+      "groups" : "M1 Saclay Analyse Modélisation Simulation [MYAMS1_26], M1 Saclay Mathématiques et Apprentissage Statsistique [MYMAS1_26]",
+      "id" : "-1742255826:1073733534:17:5926904:16",
+      "module" : "MYANM007",
+      "moduleName" : "Inférence statistique et théorie de l'apprentissage",
+      "room" : "103 - BUFFON",
+      "site" : "BUFFON",
+      "start" : "2026-12-01T13:50:00",
       "title" : "Inférence statistique et théorie de l'apprentissage"
     },
     {
