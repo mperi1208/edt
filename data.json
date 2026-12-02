@@ -1,6 +1,6 @@
 {
-  "checkedAt" : "2026-12-01T15:38:44Z",
-  "fetchedAt" : "2026-11-30T09:53:55Z",
+  "checkedAt" : "2026-12-02T09:25:28Z",
+  "fetchedAt" : "2026-12-02T09:25:27Z",
   "rangeEnd" : "2027-08-31",
   "rangeStart" : "2026-09-01",
   "sessions" : [
@@ -1907,7 +1907,7 @@
     {
       "category" : "Contrôle continu",
       "end" : "2026-12-02T12:50:00",
-      "groups" : "M1 Saclay Algèbre Appliquée et Cryptologie [MYAAC1_26], M1 Saclay Analyse Modélisation Simulation [MYAMS1_26], M1 Saclay Mathématiques et Apprentissage Statsistique [MYMAS1_26]",
+      "groups" : "M1 Saclay Analyse Modélisation Simulation [MYAMS1_26], M1 Saclay Mathématiques et Apprentissage Statsistique [MYMAS1_26]",
       "id" : "-1742255826:1073733534:17:5829716:16",
       "module" : "MYMAS001",
       "moduleName" : "Probabilités",
