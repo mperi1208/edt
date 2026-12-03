@@ -1,6 +1,6 @@
 {
-  "checkedAt" : "2026-12-03T08:55:20Z",
-  "fetchedAt" : "2026-12-03T08:55:20Z",
+  "checkedAt" : "2026-12-03T13:40:40Z",
+  "fetchedAt" : "2026-12-03T13:40:40Z",
   "rangeEnd" : "2027-08-31",
   "rangeStart" : "2026-09-01",
   "sessions" : [
@@ -2532,30 +2532,6 @@
       "title" : "Introduction au calcul formel"
     },
     {
-      "category" : "CM/TD",
-      "end" : "2027-01-07T11:10:00",
-      "groups" : "M1 Saclay Analyse Modélisation Simulation [MYAMS1_26], M1 Saclay Mathématiques et Apprentissage Statsistique [MYMAS1_26]",
-      "id" : "-1742255826:1073733534:17:5925304:21",
-      "module" : "MYANM007",
-      "moduleName" : "Inférence statistique et théorie de l'apprentissage",
-      "room" : "G104 M- GERMAIN",
-      "site" : "GERMAIN",
-      "start" : "2027-01-07T09:40:00",
-      "title" : "Inférence statistique et théorie de l'apprentissage"
-    },
-    {
-      "category" : "CM/TD",
-      "end" : "2027-01-07T12:50:00",
-      "groups" : "M1 Saclay Analyse Modélisation Simulation [MYAMS1_26], M1 Saclay Mathématiques et Apprentissage Statsistique [MYMAS1_26]",
-      "id" : "-1742255826:1073733534:17:5925303:21",
-      "module" : "MYANM007",
-      "moduleName" : "Inférence statistique et théorie de l'apprentissage",
-      "room" : "G104 M- GERMAIN",
-      "site" : "GERMAIN",
-      "start" : "2027-01-07T11:20:00",
-      "title" : "Inférence statistique et théorie de l'apprentissage"
-    },
-    {
       "category" : "Séminaire",
       "end" : "2027-01-07T17:00:00",
       "groups" : "M1 Saclay Analyse Modélisation Simulation [MYAMS1_26], M1 Saclay Mathématiques et Apprentissage Statsistique [MYMAS1_26], M2 Saclay Mathématiques et Apprentissage Statistique (MAS) [MYMAS2_26]",
@@ -2748,36 +2724,12 @@
       "title" : "Introduction au calcul formel"
     },
     {
-      "category" : "CM/TD",
-      "end" : "2027-01-14T11:10:00",
-      "groups" : "M1 Saclay Analyse Modélisation Simulation [MYAMS1_26], M1 Saclay Mathématiques et Apprentissage Statsistique [MYMAS1_26]",
-      "id" : "-1742255826:1073733534:17:5925304:22",
-      "module" : "MYANM007",
-      "moduleName" : "Inférence statistique et théorie de l'apprentissage",
-      "room" : "G104 M- GERMAIN",
-      "site" : "GERMAIN",
-      "start" : "2027-01-14T09:40:00",
-      "title" : "Inférence statistique et théorie de l'apprentissage"
-    },
-    {
       "category" : "",
       "end" : "2027-01-14T12:50:00",
       "groups" : "M1 Saclay Analyse Modélisation Simulation [MYAMS1_26]",
       "id" : "-1742255826:1073733534:17:5917664:22",
       "start" : "2027-01-14T11:20:00",
       "title" : "CRENEAU RESERVE AU TRAJET ENTRE GUYANCOURT ET VERSAILLES"
-    },
-    {
-      "category" : "CM/TD",
-      "end" : "2027-01-14T12:50:00",
-      "groups" : "M1 Saclay Analyse Modélisation Simulation [MYAMS1_26], M1 Saclay Mathématiques et Apprentissage Statsistique [MYMAS1_26]",
-      "id" : "-1742255826:1073733534:17:5925303:22",
-      "module" : "MYANM007",
-      "moduleName" : "Inférence statistique et théorie de l'apprentissage",
-      "room" : "G104 M- GERMAIN",
-      "site" : "GERMAIN",
-      "start" : "2027-01-14T11:20:00",
-      "title" : "Inférence statistique et théorie de l'apprentissage"
     },
     {
       "category" : "CM/TD",
@@ -3152,36 +3104,12 @@
       "title" : "Analyse d'algorithmes, programmation"
     },
     {
-      "category" : "CM/TD",
-      "end" : "2027-01-28T11:10:00",
-      "groups" : "M1 Saclay Analyse Modélisation Simulation [MYAMS1_26], M1 Saclay Mathématiques et Apprentissage Statsistique [MYMAS1_26]",
-      "id" : "-1742255826:1073733534:17:5925304:24",
-      "module" : "MYANM007",
-      "moduleName" : "Inférence statistique et théorie de l'apprentissage",
-      "room" : "G104 M- GERMAIN",
-      "site" : "GERMAIN",
-      "start" : "2027-01-28T09:40:00",
-      "title" : "Inférence statistique et théorie de l'apprentissage"
-    },
-    {
       "category" : "",
       "end" : "2027-01-28T12:50:00",
       "groups" : "M1 Saclay Analyse Modélisation Simulation [MYAMS1_26]",
       "id" : "-1742255826:1073733534:17:5917664:24",
       "start" : "2027-01-28T11:20:00",
       "title" : "CRENEAU RESERVE AU TRAJET ENTRE GUYANCOURT ET VERSAILLES"
-    },
-    {
-      "category" : "CM/TD",
-      "end" : "2027-01-28T12:50:00",
-      "groups" : "M1 Saclay Analyse Modélisation Simulation [MYAMS1_26], M1 Saclay Mathématiques et Apprentissage Statsistique [MYMAS1_26]",
-      "id" : "-1742255826:1073733534:17:5925303:24",
-      "module" : "MYANM007",
-      "moduleName" : "Inférence statistique et théorie de l'apprentissage",
-      "room" : "G104 M- GERMAIN",
-      "site" : "GERMAIN",
-      "start" : "2027-01-28T11:20:00",
-      "title" : "Inférence statistique et théorie de l'apprentissage"
     },
     {
       "category" : "CM/TD",
