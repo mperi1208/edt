@@ -1,6 +1,6 @@
 {
-  "checkedAt" : "2026-12-02T09:25:28Z",
-  "fetchedAt" : "2026-12-02T09:25:27Z",
+  "checkedAt" : "2026-12-03T08:55:20Z",
+  "fetchedAt" : "2026-12-03T08:55:20Z",
   "rangeEnd" : "2027-08-31",
   "rangeStart" : "2026-09-01",
   "sessions" : [
@@ -1944,7 +1944,7 @@
       "category" : "CM/TD",
       "end" : "2026-12-03T11:10:00",
       "groups" : "M1 Saclay Analyse Modélisation Simulation [MYAMS1_26], M1 Saclay Mathématiques et Apprentissage Statsistique [MYMAS1_26]",
-      "id" : "-1742255826:1073733534:17:5920587:16",
+      "id" : "-1742255826:1073733534:17:5928891:16",
       "module" : "MYANM007",
       "moduleName" : "Inférence statistique et théorie de l'apprentissage",
       "room" : "G104 M- GERMAIN",
@@ -2178,6 +2178,18 @@
     },
     {
       "category" : "CM/TD",
+      "end" : "2026-12-10T17:00:00",
+      "groups" : "M1 Saclay Analyse Modélisation Simulation [MYAMS1_26], M1 Saclay Mathématiques et Apprentissage Statsistique [MYMAS1_26]",
+      "id" : "-1742255826:1073733534:17:5920226:17",
+      "module" : "MYANM007",
+      "moduleName" : "Inférence statistique et théorie de l'apprentissage",
+      "room" : "G104 M- GERMAIN",
+      "site" : "GERMAIN",
+      "start" : "2026-12-10T15:30:00",
+      "title" : "Inférence statistique et théorie de l'apprentissage"
+    },
+    {
+      "category" : "CM/TD",
       "end" : "2026-12-11T11:10:00",
       "groups" : "M1 Saclay Analyse Modélisation Simulation [MYAMS1_26], M1 Saclay Mathématiques et Apprentissage Statsistique [MYMAS1_26]",
       "id" : "-1742255826:1073733534:17:5829505:17",
@@ -2273,12 +2285,24 @@
       "category" : "CM/TD",
       "end" : "2026-12-15T11:10:00",
       "groups" : "M1 Saclay Analyse Modélisation Simulation [MYAMS1_26], M1 Saclay Mathématiques et Apprentissage Statsistique [MYMAS1_26]",
-      "id" : "-1742255826:1073733534:17:5920226:18",
+      "id" : "-1742255826:1073733534:17:5928890:18",
       "module" : "MYANM007",
       "moduleName" : "Inférence statistique et théorie de l'apprentissage",
-      "room" : "2206 - FERMAT",
+      "room" : "2203 - FERMAT",
       "site" : "FERMAT",
       "start" : "2026-12-15T09:40:00",
+      "title" : "Inférence statistique et théorie de l'apprentissage"
+    },
+    {
+      "category" : "CM/TD",
+      "end" : "2026-12-15T12:50:00",
+      "groups" : "M1 Saclay Analyse Modélisation Simulation [MYAMS1_26], M1 Saclay Mathématiques et Apprentissage Statsistique [MYMAS1_26]",
+      "id" : "-1742255826:1073733534:17:5928892:18",
+      "module" : "MYANM007",
+      "moduleName" : "Inférence statistique et théorie de l'apprentissage",
+      "room" : "2203 - FERMAT",
+      "site" : "FERMAT",
+      "start" : "2026-12-15T11:20:00",
       "title" : "Inférence statistique et théorie de l'apprentissage"
     },
     {
@@ -2327,30 +2351,6 @@
       "site" : "GERMAIN",
       "start" : "2026-12-16T15:30:00",
       "title" : "Introduction au calcul formel"
-    },
-    {
-      "category" : "CM/TD",
-      "end" : "2026-12-17T11:10:00",
-      "groups" : "M1 Saclay Analyse Modélisation Simulation [MYAMS1_26], M1 Saclay Mathématiques et Apprentissage Statsistique [MYMAS1_26]",
-      "id" : "-1742255826:1073733534:17:5920587:18",
-      "module" : "MYANM007",
-      "moduleName" : "Inférence statistique et théorie de l'apprentissage",
-      "room" : "G104 M- GERMAIN",
-      "site" : "GERMAIN",
-      "start" : "2026-12-17T09:40:00",
-      "title" : "Inférence statistique et théorie de l'apprentissage"
-    },
-    {
-      "category" : "CM/TD",
-      "end" : "2026-12-17T12:50:00",
-      "groups" : "M1 Saclay Analyse Modélisation Simulation [MYAMS1_26], M1 Saclay Mathématiques et Apprentissage Statsistique [MYMAS1_26]",
-      "id" : "-1742255826:1073733534:17:5829518:18",
-      "module" : "MYANM007",
-      "moduleName" : "Inférence statistique et théorie de l'apprentissage",
-      "room" : "G104 M- GERMAIN",
-      "site" : "GERMAIN",
-      "start" : "2026-12-17T11:20:00",
-      "title" : "Inférence statistique et théorie de l'apprentissage"
     },
     {
       "category" : "Contrôle continu",
