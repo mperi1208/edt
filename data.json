@@ -1,6 +1,6 @@
 {
-  "checkedAt" : "2026-12-13T11:00:47Z",
-  "fetchedAt" : "2026-12-12T16:49:53Z",
+  "checkedAt" : "2026-12-13T22:26:54Z",
+  "fetchedAt" : "2026-12-13T22:26:54Z",
   "rangeEnd" : "2027-08-31",
   "rangeStart" : "2026-09-01",
   "sessions" : [
@@ -1577,6 +1577,7 @@
       "id" : "-1742255826:1073733534:17:5909254:14",
       "module" : "MSANGS1",
       "moduleName" : "anglais science Master S1",
+      "room" : "E103- Bât Joliot-Curie",
       "site" : "JOLIOT- CURIE",
       "start" : "2026-11-20T15:30:00",
       "title" : "anglais science Master S1"
@@ -1588,6 +1589,7 @@
       "id" : "-1742255826:1073733534:17:5909301:14",
       "module" : "MSANGS1",
       "moduleName" : "anglais science Master S1",
+      "room" : "E103- Bât Joliot-Curie",
       "site" : "JOLIOT- CURIE",
       "start" : "2026-11-20T17:10:00",
       "title" : "anglais science Master S1"
@@ -1799,6 +1801,7 @@
       "id" : "-1742255826:1073733534:17:5909254:15",
       "module" : "MSANGS1",
       "moduleName" : "anglais science Master S1",
+      "room" : "E103- Bât Joliot-Curie",
       "site" : "JOLIOT- CURIE",
       "start" : "2026-11-27T15:30:00",
       "title" : "anglais science Master S1"
@@ -1810,6 +1813,7 @@
       "id" : "-1742255826:1073733534:17:5909301:15",
       "module" : "MSANGS1",
       "moduleName" : "anglais science Master S1",
+      "room" : "E103- Bât Joliot-Curie",
       "site" : "JOLIOT- CURIE",
       "start" : "2026-11-27T17:10:00",
       "title" : "anglais science Master S1"
@@ -1866,6 +1870,7 @@
       "id" : "-1742255826:1073733534:17:5861864:16",
       "module" : "MYANM007",
       "moduleName" : "Inférence statistique et théorie de l'apprentissage",
+      "room" : "E103- Bât Joliot-Curie",
       "site" : "JOLIOT- CURIE",
       "start" : "2026-12-01T11:20:00",
       "title" : "Inférence statistique et théorie de l'apprentissage"
@@ -2020,6 +2025,7 @@
       "id" : "-1742255826:1073733534:17:5909255:16",
       "module" : "MSANGS1",
       "moduleName" : "anglais science Master S1",
+      "room" : "E103- Bât Joliot-Curie",
       "site" : "JOLIOT- CURIE",
       "start" : "2026-12-04T15:30:00",
       "title" : "anglais science Master S1"
@@ -2217,6 +2223,7 @@
       "id" : "-1742255826:1073733534:17:5909255:17",
       "module" : "MSANGS1",
       "moduleName" : "anglais science Master S1",
+      "room" : "E103- Bât Joliot-Curie",
       "site" : "JOLIOT- CURIE",
       "start" : "2026-12-11T15:30:00",
       "title" : "anglais science Master S1"
@@ -2240,6 +2247,7 @@
       "id" : "-1742255826:1073733534:17:5829774:18",
       "module" : "MYANM011",
       "moduleName" : "Analyse Convexe et Techniques d'Optimisation",
+      "room" : "E304- Bât Joliot-Curie",
       "site" : "JOLIOT- CURIE",
       "start" : "2026-12-14T09:40:00",
       "title" : "Analyse Convexe et Techniques d'Optimisation"
@@ -2251,6 +2259,7 @@
       "id" : "-1742255826:1073733534:17:5914825:18",
       "module" : "MYANM011",
       "moduleName" : "Analyse Convexe et Techniques d'Optimisation",
+      "room" : "E304- Bât Joliot-Curie",
       "site" : "JOLIOT- CURIE",
       "start" : "2026-12-14T11:20:00",
       "title" : "Analyse Convexe et Techniques d'Optimisation"
@@ -2322,6 +2331,7 @@
       "id" : "-1742255826:1073733534:17:5829777:18",
       "module" : "MYANM011",
       "moduleName" : "Analyse Convexe et Techniques d'Optimisation",
+      "room" : "E305 A- Bât Joliot-Curie",
       "site" : "JOLIOT- CURIE",
       "start" : "2026-12-16T11:20:00",
       "title" : "Analyse Convexe et Techniques d'Optimisation"
@@ -2381,6 +2391,7 @@
       "id" : "-1742255826:1073733534:17:5909255:18",
       "module" : "MSANGS1",
       "moduleName" : "anglais science Master S1",
+      "room" : "E103- Bât Joliot-Curie",
       "site" : "JOLIOT- CURIE",
       "start" : "2026-12-18T15:30:00",
       "title" : "anglais science Master S1"
