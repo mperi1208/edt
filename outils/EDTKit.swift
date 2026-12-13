@@ -121,6 +121,13 @@ enum EDTKit {
         return r.isEmpty ? nil : r
     }
 
+    // Celcat écrit le bâtiment « JOLIOT- CURIE » dans `sites` mais « Bât Joliot-Curie » sur la
+    // ligne de salle : on ne compare que les lettres et les chiffres, sans accents ni casse.
+    static func cle(_ s: String) -> String {
+        s.folding(options: [.diacriticInsensitive, .caseInsensitive], locale: nil)
+            .filter { $0.isLetter || $0.isNumber }
+    }
+
     static func isBracketTitle(_ s: String) -> Bool {
         s.hasPrefix("[") && s.hasSuffix("]")
     }
@@ -177,7 +184,8 @@ enum EDTKit {
         // pour reconnaître la ligne de salle, avec le suffixe "]" comme repli.
         var room: String? = nil
         if let site = raw.sites?.first, !site.isEmpty {
-            room = remaining.first { $0.uppercased().contains(site.uppercased()) }
+            let batiment = cle(site)
+            if !batiment.isEmpty { room = remaining.first { cle($0).contains(batiment) } }
         }
         if room == nil { room = remaining.first { $0.hasSuffix("]") } }
         let others = remaining.filter { $0 != room }
