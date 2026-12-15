@@ -1,6 +1,6 @@
 {
-  "checkedAt" : "2026-12-14T16:51:24Z",
-  "fetchedAt" : "2026-12-14T16:51:24Z",
+  "checkedAt" : "2026-12-15T15:06:40Z",
+  "fetchedAt" : "2026-12-15T15:06:40Z",
   "rangeEnd" : "2027-08-31",
   "rangeStart" : "2026-09-01",
   "sessions" : [
@@ -2979,6 +2979,30 @@
       "site" : "GERMAIN",
       "start" : "2027-01-25T11:20:00",
       "title" : "Méthodes numériques avancée et programmation"
+    },
+    {
+      "category" : "Contrôle continu",
+      "end" : "2027-01-25T17:00:00",
+      "groups" : "M1 Saclay Analyse Modélisation Simulation [MYAMS1_26], M1 Saclay Mathématiques et Apprentissage Statsistique [MYMAS1_26]",
+      "id" : "-1742255826:1073733534:17:5941462:24",
+      "module" : "MYMAS001",
+      "moduleName" : "Probabilités",
+      "room" : "AMPHI G - FERMAT",
+      "site" : "FERMAT",
+      "start" : "2027-01-25T15:30:00",
+      "title" : "Probabilités"
+    },
+    {
+      "category" : "Contrôle continu",
+      "end" : "2027-01-25T18:00:00",
+      "groups" : "M1 Saclay Analyse Modélisation Simulation [MYAMS1_26], M1 Saclay Mathématiques et Apprentissage Statsistique [MYMAS1_26]",
+      "id" : "-1742255826:1073733534:17:5941475:24",
+      "module" : "MYMAS001",
+      "moduleName" : "Probabilités",
+      "room" : "AMPHI G - FERMAT",
+      "site" : "FERMAT",
+      "start" : "2027-01-25T17:00:00",
+      "title" : "Probabilités"
     },
     {
       "category" : "CM/TD",
