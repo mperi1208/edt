@@ -6,52 +6,81 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="supported-color-schemes" content="light">
 <meta name="apple-mobile-web-app-title" content="EDT">
-<meta name="theme-color" content="#f6f7f9">
+<meta name="theme-color" content="#EFE6D3">
 <link rel="apple-touch-icon" href="icon.png">
 <title>EDT</title>
+<!-- police des titres du Cahier d'encre, non bloquante : sans réseau, la police du système prend le relais -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap">
 <style>
 :root{
-  /* Interface volontairement TOUJOURS claire : pas de bascule en mode sombre,
-     ni sur le Mac ni sur le téléphone. color-scheme fige aussi les contrôles
-     du navigateur (champs, ascenseurs) en clair. */
+  /* DA « papier chaud » du Cahier d'encre (16/12/2026) : papier crème, encre brune, accent terre
+     cuite, titres en Instrument Serif. Interface volontairement TOUJOURS claire : pas de bascule en
+     mode sombre, ni sur le Mac ni sur le téléphone. color-scheme fige aussi les contrôles du
+     navigateur (champs, ascenseurs) en clair. */
   color-scheme: light;
-  --bg:#f6f7f9; --fg:#1b1b19; --dim:#8a8a84; --line:#e3e6ec; --card:#fff;
-  --today:#eef2ff; --shadow:none;
+  --bg:#EFE6D3; --card:#F8F1E2; --card-2:#F2E9D5; --line:#DFD3BC; --line-2:#C9B998;
+  --fg:#2A241D; --fg-2:#544A3D; --dim:#7A6E5D;
+  --accent:#993C1D; --accent-soft:#F1DED0; --accent-ink:#FFF8EE;
+  --danger:#B3392F; --ok:#4E7D3A;
+  --today:rgba(153,60,29,.055);
+  --ombre:0 1px 2px rgba(60,38,18,.07);
+  --shadow:0 1px 2px rgba(60,38,18,.07), 0 8px 24px rgba(60,38,18,.10);
+  --serif:ui-serif,"New York","Iowan Old Style",Charter,Georgia,serif;
+  --titre:"Instrument Serif",ui-serif,"New York",Georgia,serif;
+  --ressort:cubic-bezier(.18,.95,.28,1.28);
   --h:62px;
 }
 *{box-sizing:border-box}
 html,body{margin:0;height:100%}
 body{background:var(--bg);color:var(--fg);
-  font:13px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif;
+  font:13px/1.45 var(--serif);
   -webkit-font-smoothing:antialiased;display:flex;flex-direction:column;overflow:hidden}
+::selection{background:color-mix(in srgb, var(--accent) 24%, transparent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 
-header{display:flex;align-items:center;gap:14px;padding:14px 18px 12px;flex:0 0 auto}
-h1{font-size:15px;font-weight:600;margin:0;letter-spacing:-.01em}
-.range{color:var(--dim);font-variant-numeric:tabular-nums}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px 18px;flex:0 0 auto}
+h1{display:flex;align-items:center;gap:10px;margin:0;font:400 26px/1 var(--titre);
+  letter-spacing:.01em;white-space:nowrap}
+h1 em{font-style:italic;color:var(--accent)}
+h1 .court{display:none}
+.mark{width:28px;height:28px;flex:0 0 auto;display:grid;place-items:center;border-radius:8px;
+  background:var(--accent);color:var(--accent-ink);transform:rotate(-5deg);
+  box-shadow:0 6px 14px -6px rgba(153,60,29,.6)}
+.mark svg{width:17px;height:17px;display:block}
+.range{color:var(--dim);font-variant-numeric:tabular-nums;margin-left:8px}
 .sp{flex:1}
-button{font:inherit;color:var(--fg);background:transparent;border:1px solid var(--line);
-  border-radius:7px;padding:4px 10px;cursor:pointer;line-height:1.3}
-button:hover{background:var(--card)}
-a.btn{font:inherit;color:var(--fg);text-decoration:none;border:1px solid var(--line);
-  border-radius:7px;padding:4px 10px;line-height:1.3;white-space:nowrap}
-a.btn:hover{background:var(--card)}
-button.icon{padding:4px 9px}
+button,a.btn{font:inherit;font-size:12.5px;color:var(--fg-2);background:transparent;
+  border:1px solid var(--line);border-radius:10px;padding:4px 11px;line-height:1.35;cursor:pointer;
+  white-space:nowrap;
+  transition:transform .18s var(--ressort),background-color .15s,border-color .15s,color .15s}
+a.btn{text-decoration:none}
+button:hover,a.btn:hover{background:var(--accent-soft);color:var(--accent);
+  border-color:color-mix(in srgb, var(--accent) 35%, var(--line))}
+button:active,a.btn:active{transform:scale(.92)}
+/* boutons ronds, comme ✎ et Σ sur l'accueil du cahier */
+header button.icon,header #refresh,header #add{width:30px;height:30px;padding:0;border-radius:50%;
+  display:inline-grid;place-items:center;font-size:14px}
+header #refresh{color:var(--accent);border-color:var(--accent);background:var(--card)}
+header #add{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-size:17px}
+header #add:hover{filter:brightness(1.1)}
 .meta{color:var(--dim);font-size:11.5px;font-variant-numeric:tabular-nums;white-space:nowrap}
-.meta.stale{color:#c0392b;font-weight:600}
+.meta.stale{color:var(--danger);font-weight:700}
 html,body{touch-action:pan-x pan-y}   /* défilement oui, zoom (pincement, double-tap) non */
 /* état de la dernière mise à jour (2026-11-19) : … en cours, ✓ réussie, ✗ échec (toucher = raison) */
 .etat{display:inline-block;min-width:1.1em;text-align:center;font-size:14px;font-weight:700;line-height:1}
-.etat.ok{color:#1f8a55}
-.etat.ko{color:#c0392b;cursor:pointer}
+.etat.ok{color:var(--ok)}
+.etat.ko{color:var(--danger);cursor:pointer}
 .etat.enc{color:var(--dim);letter-spacing:1px;animation:etatpulse 1s ease-in-out infinite}
 @keyframes etatpulse{50%{opacity:.35}}
 
 .wrap{flex:1;overflow-y:auto;padding:0 18px 22px}
 .grid{display:grid;gap:0 8px;position:relative}
 .dayhead{position:sticky;top:0;z-index:3;background:var(--bg);padding:2px 0 8px;text-align:left}
-.dayhead .dw{font-size:11px;color:var(--dim);text-transform:uppercase;letter-spacing:.06em}
-.dayhead .dd{font-size:17px;font-weight:700;letter-spacing:-.02em}
-.dayhead.is-today .dd{color:#e0562d}
+.dayhead .dw{font-size:10px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.09em}
+.dayhead .dd{font:400 26px/1.05 var(--titre);color:var(--fg)}
+.dayhead.is-today .dd{color:var(--accent);font-style:italic}
 .corner{position:sticky;top:0;z-index:3;background:var(--bg)}
 
 .col{position:relative;height:calc(var(--h) * var(--hours));border-left:1px solid var(--line)}
@@ -59,167 +88,223 @@ html,body{touch-action:pan-x pan-y}   /* défilement oui, zoom (pincement, doubl
 .axis{position:relative;height:calc(var(--h) * var(--hours))}
 .axis span{position:absolute;right:8px;transform:translateY(-6px);font-size:10.5px;
   color:var(--dim);font-variant-numeric:tabular-nums}
+.axis span:first-child{transform:translateY(-1px)}   /* sinon « 8h » passe sous l'en-tête */
 .hline{position:absolute;left:0;right:0;border-top:1px solid var(--line);
-  border-top-color:color-mix(in srgb, var(--line) 60%, transparent);pointer-events:none}
+  border-top-color:color-mix(in srgb, var(--line) 75%, transparent);pointer-events:none}
 
-.ev{position:absolute;left:2px;right:2px;border-radius:9px;padding:5px 7px 4px;
-  overflow:hidden;background:var(--card);          /* repli si color-mix absent */
-  background:color-mix(in srgb, var(--c) 16%, var(--card));
-  box-shadow:none;border:none;border-left:4px solid var(--c);cursor:default}
+/* créneaux : les fiches du cahier (crème, filet, coins ronds) avec la couleur du cours en marge */
+.ev{position:absolute;left:2px;right:2px;border-radius:11px;padding:4px 8px 3px;overflow:hidden;
+  background:var(--card);                          /* repli si color-mix absent */
+  background:color-mix(in srgb, var(--c) 9%, var(--card));
+  border:1px solid var(--line);border-color:color-mix(in srgb, var(--c) 30%, var(--line));
+  border-left:4px solid var(--c);box-shadow:var(--ombre);cursor:default;
+  transition:box-shadow .2s,transform .18s var(--ressort)}
 .ev .hd{display:flex;align-items:center;justify-content:space-between;gap:6px}
-.ev .t{font-size:10.5px;color:var(--dim);font-variant-numeric:tabular-nums;flex:0 0 auto}
-.ev .n{font-weight:700;letter-spacing:-.01em;margin:2px 0 1px;font-size:11.8px;line-height:1.25;
-  color:var(--fg);color:color-mix(in srgb, var(--c) 72%, var(--fg))}
-.ev .r{font-size:11px;color:var(--dim)}
-.ev .b{display:inline-block;font-size:9.5px;font-weight:600;letter-spacing:.04em;
-  color:#fff;background:var(--bc);border:1px solid var(--bc);border-radius:4px;
-  padding:1px 6px;opacity:.95;flex:0 0 auto}
+.ev .t{font-size:10px;color:var(--dim);font-variant-numeric:tabular-nums;flex:0 0 auto}
+.ev .n{font-family:var(--titre);font-weight:400;font-size:15px;line-height:1.08;margin:1px 0 1px;
+  color:var(--fg);color:color-mix(in srgb, var(--c) 68%, var(--fg))}
+.ev .r{font-size:10.5px;line-height:1.22;color:var(--dim);padding-right:19px}
+/* repère du plan : plus petit dans la grille, pour ne pas passer sur les noms */
+.ev .mapbtn{width:18px;height:18px;right:3px;bottom:3px}
+.ev .mapbtn svg{width:11px;height:11px}
+.ev .b{display:inline-block;font-size:9.5px;font-weight:700;letter-spacing:.05em;
+  color:var(--accent-ink);background:var(--bc);border:1px solid var(--bc);border-radius:6px;
+  padding:0 6px;flex:0 0 auto}
 .ev.short{padding-top:3px}
-.ev.short .n{font-size:11px}
+.ev.short .n{font-size:13.5px}
 .ev.short .r{display:none}
 /* PAYSAGE SUR TÉLÉPHONE (2026-11-19) : toute la semaine, 8 h–20 h, tient dans l'écran sans
    défiler. La hauteur d'une heure est calculée dans render() ; ici, tout se tasse. */
-body.paysage header{padding:5px 12px 4px;gap:8px}
-body.paysage header h1{font-size:15px}
+body.paysage header{padding:5px 12px 4px;gap:6px}
+body.paysage header button,body.paysage header a.btn{font-size:11px;padding:2px 8px}
+body.paysage header button.icon,body.paysage header #refresh,body.paysage header #add{width:26px;height:26px;padding:0}
+body.paysage .range{font-size:11.5px;margin-left:2px}
+body.paysage header h1{font-size:18px;gap:7px}
+body.paysage .mark{width:20px;height:20px;border-radius:6px}
+body.paysage .mark svg{width:12px;height:12px}
 body.paysage .dayhead{padding:0 0 2px}
-body.paysage .dayhead .dw{font-size:9px}
-body.paysage .dayhead .dd{font-size:13px;line-height:1.1}
+body.paysage .dayhead .dw{font-size:8.5px}
+body.paysage .dayhead .dd{font-size:15px;line-height:1.05}
 body.paysage .axis span{font-size:9px;transform:translateY(-5px)}
-body.paysage .ev{padding:1px 4px 1px 5px;border-radius:5px;border-left-width:3px}
-body.paysage .ev .t{font-size:8.5px}
-body.paysage .ev .n{font-size:9.5px;line-height:1.15;margin:0}
-body.paysage .ev .b{font-size:7.5px;padding:0 3px;letter-spacing:0}
+body.paysage .axis span:first-child{transform:none}
+body.paysage .ev{padding:0 4px 0 5px;border-radius:6px;border-left-width:3px}
+body.paysage .ev .t{font-size:8px;line-height:1.3}
+body.paysage .ev .n{font-size:10.5px;line-height:1;margin:0}
+body.paysage .ev .b{font-size:7px;line-height:1.35;padding:0 3px;letter-spacing:0;border-radius:4px}
 body.paysage .ev .r{display:none}
 body.paysage .ev .mapbtn{width:13px;height:13px;right:2px;bottom:2px}
 body.paysage .ev .mapbtn svg{width:8px;height:8px}
+body.paysage .ev.sec{border-left-width:1px}
 
-/* secondaires : présents mais très en retrait */
-/* Discrets, mais leur étendue doit rester lisible : sans fond ni bordure visible,
+/* secondaires : présents mais très en retrait, comme les cours « en pause » du cahier */
+/* Discrets, mais leur étendue doit rester lisible : fond opaque et contour pointillé, sinon
    un bloc de 3 h se lit comme un bloc d'1 h.
    L'opacité porte sur le CONTENU seulement — sur le bloc entier, elle rendrait le fond
    translucide et les lignes d'heures traverseraient la carte. */
-.ev.sec{background:var(--card);box-shadow:none;border:1px dashed var(--line);
-  border-left:4px dashed var(--dim);opacity:1}
+.ev.sec{background:var(--card-2);background:color-mix(in srgb, var(--card) 50%, var(--bg));
+  border:1px dashed var(--line-2);box-shadow:none;opacity:1}
 .ev.sec .n{color:var(--fg)}
 .ev.sec>*{opacity:.45}
-.ev.sec .n{font-weight:500}
 .ev.sec .b{display:none}
 body.hide-sec .ev.sec{display:none}
 
-.now{position:absolute;left:0;right:0;height:0;border-top:1.5px solid #e0562d;z-index:2}
-.now::before{content:"";position:absolute;left:-3px;top:-3.5px;width:6px;height:6px;
-  border-radius:50%;background:#e0562d}
+/* « maintenant » : un trait d'encre avec la plume pour repère */
+.now{position:absolute;left:0;right:0;height:0;border-top:1.5px solid var(--accent);z-index:2;
+  pointer-events:none}
+.now::before{content:"";position:absolute;left:-5px;top:-12px;width:10px;height:13px;
+  background:var(--accent);clip-path:polygon(50% 100%,0 42%,22% 0,78% 0,100% 42%)}
 
-.empty{color:var(--dim);padding:40px 0;text-align:center}
-/* prochains contrôles continus, sous l'emploi du temps */
-.cc{margin:26px 0 30px;max-width:640px}
-.cc h3{margin:0 0 9px;font-size:11px;font-weight:600;color:var(--dim);text-transform:uppercase;letter-spacing:.06em}
-.ccrow{display:flex;align-items:center;gap:12px;width:100%;text-align:left;margin-bottom:6px;padding:10px 12px 10px 11px;
-  border:none;border-left:4px solid var(--c);border-radius:9px;cursor:pointer;
-  background:var(--card);background:color-mix(in srgb, var(--c) 12%, var(--card))}
-.ccrow .d{flex:0 0 86px;font-variant-numeric:tabular-nums;font-size:12px;color:var(--dim);line-height:1.45}
-.ccrow .d b{display:block;color:var(--fg);font-weight:600;font-size:14px;text-transform:capitalize}
+.empty{color:var(--dim);padding:40px 0;text-align:center;font:italic 400 21px/1.35 var(--titre)}
+.empty button{font-style:normal}
+/* prochains contrôles continus, sous l'emploi du temps : la liste des cours du cahier */
+.cc{margin:28px 0 30px;max-width:640px}
+.cc h3{margin:0 0 9px;font-size:10.5px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.09em}
+.ccrow{display:flex;align-items:center;gap:12px;width:100%;text-align:left;margin-bottom:7px;
+  padding:10px 14px;border:1px solid var(--line);border-radius:13px;cursor:pointer;
+  background:var(--card);color:var(--fg);white-space:normal}
+.ccrow:hover{background:var(--card);color:var(--fg);border-color:var(--accent)}
+.ccrow:active{transform:scale(.985)}
+.ccrow .d{flex:0 0 86px;font-variant-numeric:tabular-nums;font-size:11.5px;color:var(--dim);line-height:1.45}
+.ccrow .d b{display:block;color:var(--fg);font:400 17px/1.2 var(--titre);text-transform:capitalize}
 .ccrow .m{flex:1;min-width:0}
-.ccrow .n{font-weight:700;font-size:14px;line-height:1.3;color:var(--fg);color:color-mix(in srgb, var(--c) 70%, var(--fg))}
-.ccrow .r{font-size:12px;color:var(--dim);margin-top:1px}
-.ccrow .j{flex:0 0 auto;font-size:11.5px;font-weight:600;color:var(--dim);white-space:nowrap}
-.ccrow .j.near{color:#c0392b}
-.ccrow.sec{border-left-style:dashed;background:var(--card)}
+.ccrow .n{display:block;font:400 18px/1.2 var(--titre);color:var(--fg);padding-left:18px;text-indent:-18px}
+.ccrow .n::before{content:"";display:inline-block;width:9px;height:9px;border-radius:3px;
+  background:var(--c);margin-right:9px;vertical-align:1px}
+.ccrow .r{font-size:11.5px;color:var(--dim);margin-top:1px;padding-left:18px}
+.ccrow .j{flex:0 0 auto;font-size:11.5px;font-variant-numeric:tabular-nums;color:var(--dim);white-space:nowrap}
+.ccrow .j.near{color:var(--accent);font-weight:700}
+.ccrow.sec{border-style:dashed;border-color:var(--line-2);background:transparent}
 .ccrow.sec>*{opacity:.45}
-.ccadd{margin-top:4px;font-size:13px;color:var(--dim);border-style:dashed}
+.ccadd{margin-top:4px;color:var(--dim);border-style:dashed;border-color:var(--line-2)}
 .ccvide{color:var(--dim);font-size:13px;margin-bottom:8px}
 
 /* ---- édition ---- */
 body.can-edit .ev,body.can-edit .dcard{cursor:pointer}
+@media (hover:hover){
+  body.can-edit .ev:hover{transform:translateY(-1px);box-shadow:var(--shadow)}
+}
 .ev.perso,.dcard.perso{border-left-width:3px;border-left-style:solid}
 .ev.perso .n::after,.dcard.perso .ttl::after{content:" ●";color:var(--c);font-size:9px;vertical-align:middle}
 .ev.modif .n::after,.dcard.modif .ttl::after{content:" ✎";color:var(--dim);font-size:10px}
-#add{display:none}
+body:not(.can-edit) header #add{display:none}
 button.busy{opacity:.55;pointer-events:none}
-body.can-edit #add{display:inline-block}
 #unhide[hidden]{display:none}
 #hiddenList .h{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid var(--line)}
 #hiddenList .h span{flex:1;min-width:0}
 
-.ovl{position:fixed;inset:0;background:rgba(0,0,0,.34);display:flex;align-items:center;
+.ovl{position:fixed;inset:0;background:rgba(42,28,16,.42);display:flex;align-items:center;
   justify-content:center;padding:18px;z-index:50}
 .ovl[hidden]{display:none}
-.dlg{background:var(--bg);border:1px solid var(--line);border-radius:14px;width:min(420px,100%);
-  max-height:90vh;overflow:auto;padding:18px;box-shadow:0 18px 50px rgba(0,0,0,.3)}
-.dlg h2{margin:0 0 14px;font-size:15px;font-weight:600}
-.dlg label{display:block;font-size:11px;color:var(--dim);margin:10px 0 3px;letter-spacing:.02em}
-.dlg input,.dlg select{width:100%;font:inherit;color:var(--fg);background:var(--card);
-  border:1px solid var(--line);border-radius:8px;padding:7px 9px}
+.dlg{background:var(--card);border:1px solid var(--line);border-radius:16px;width:min(420px,100%);
+  max-height:90vh;overflow:auto;padding:18px;box-shadow:var(--shadow)}
+.ovl:not([hidden]) .dlg{animation:ce-pop .45s var(--ressort)}
+.dlg h2{margin:0 0 12px;font:400 24px/1.15 var(--titre)}
+.dlg label{display:block;font-size:10.5px;font-weight:700;text-transform:uppercase;color:var(--dim);
+  margin:11px 0 4px;letter-spacing:.07em}
+.dlg input,.dlg select{width:100%;font:inherit;color:var(--fg);background:var(--card-2);
+  border:1px solid var(--line);border-radius:9px;padding:8px 10px}
+.dlg input,.dlg select{height:36px}
+.dlg select{-webkit-appearance:none;appearance:none;padding-right:30px;
+  background:var(--card-2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%237A6E5D' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 11px center}
+.dlg input:focus,.dlg select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
 .dlg .row{display:flex;gap:10px}
 .dlg .row>div{flex:1}
 .acts{display:flex;gap:8px;margin-top:18px;flex-wrap:wrap}
 .acts .sp{flex:1}
-button.primary{background:var(--fg);color:var(--bg);border-color:var(--fg);font-weight:600}
-button.danger{color:#c0392b;border-color:#c0392b55}
+button.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:700}
+button.primary:hover{background:var(--accent);color:var(--accent-ink);filter:brightness(1.1)}
+button.danger{color:var(--danger);border-color:color-mix(in srgb, var(--danger) 35%, transparent)}
+button.danger:hover{background:color-mix(in srgb, var(--danger) 12%, transparent);color:var(--danger)}
 
 /* ---- vue jour (téléphone) ---- */
 .daylist{padding-top:2px}
-.dcard{display:flex;gap:13px;padding:13px 10px 13px 11px;margin-bottom:7px;border-bottom:none;
-  border-left:4px solid var(--c);border-radius:9px;
-  background:var(--card);background:color-mix(in srgb, var(--c) 14%, var(--card))}
-.dcard:last-child{border-bottom:0}
+.dcard{display:flex;gap:13px;padding:12px 12px 12px 11px;margin-bottom:9px;border-radius:14px;
+  border:1px solid var(--line);border-color:color-mix(in srgb, var(--c) 30%, var(--line));
+  border-left:4px solid var(--c);box-shadow:var(--ombre);
+  background:var(--card);background:color-mix(in srgb, var(--c) 9%, var(--card))}
 .dcard .when{flex:0 0 54px;font-variant-numeric:tabular-nums;color:var(--dim);font-size:12px;line-height:1.5}
-.dcard .when b{display:block;color:var(--fg);font-weight:600;font-size:15px;letter-spacing:-.02em}
+.dcard .when b{display:block;color:var(--fg);font:400 20px/1.2 var(--titre)}
 .dcard .bd{flex:1;min-width:0}
-  .dcard .ttl{font-weight:700;font-size:15px;letter-spacing:-.015em;line-height:1.3;
-  color:var(--fg);color:color-mix(in srgb, var(--c) 70%, var(--fg))}
-.dcard .sub{font-size:13px;color:var(--dim);margin-top:2px}
-.dcard .bg{display:inline-block;font-size:10px;font-weight:600;letter-spacing:.04em;margin-top:5px;
-  color:#fff;background:var(--bc);border:1px solid var(--bc);border-radius:4px;padding:1px 6px}
-.dcard.sec{opacity:1;background:var(--card);border-left-style:dashed}
+.dcard .ttl{font:400 20px/1.15 var(--titre);color:var(--fg);color:color-mix(in srgb, var(--c) 68%, var(--fg))}
+.dcard .sub{font-size:12.5px;color:var(--dim);margin-top:3px}
+.dcard .sub:last-child,.dcard.sec .sub{padding-right:30px}   /* place du repère du plan */
+.dcard .bg{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.05em;margin-top:6px;
+  color:var(--accent-ink);background:var(--bc);border:1px solid var(--bc);border-radius:6px;padding:0 6px}
+.dcard.sec{background:var(--card-2);background:color-mix(in srgb, var(--card) 50%, var(--bg));
+  border:1px dashed var(--line-2);box-shadow:none}
 .dcard.sec .ttl{color:var(--fg)}
 .dcard.sec>*{opacity:.42}
 .dcard.sec .bg{display:none}
-.dcard.past{opacity:.4}
-.dcard.ongoing{background:var(--today)}
+.dcard.past{opacity:.42}
+.dcard.ongoing{box-shadow:0 0 0 1.5px var(--accent),var(--shadow)}
 body.hide-sec .dcard.sec{display:none}
 
 body.day .wrap{padding:0 16px 28px}
 body.day .grid{display:block}
-body.day header{padding:14px 16px 10px;flex-wrap:wrap;gap:9px;align-items:baseline}
-body.day .sp{flex:0 0 100%;height:0}          /* force les boutons sur leur propre ligne */
+body.day header{padding:12px 16px 10px;gap:8px}
+body.day .sp{display:none}                    /* la date, pleine largeur, met déjà les boutons à la ligne */
 body.day #prev,body.day #today,body.day #next{flex:0 0 auto}
-body.day h1{font-size:14px}
-body.day .range{font-size:13px}
+body.day h1{font-size:25px}
+body.day .range{font-size:13.5px;margin-left:0;flex:1 0 100%}
 /* menu « Secondaires ▾ » : sous le bouton sur le Mac, en bas de l'écran sur le téléphone */
 #togglesec{white-space:nowrap}
 .secfond{position:fixed;inset:0;z-index:40;background:transparent}
 .secfond[hidden],.secpop[hidden]{display:none}
-.secpop{position:fixed;z-index:41;top:52px;right:18px;width:320px;max-height:calc(100vh - 70px);
+.secpop{position:fixed;z-index:41;top:52px;right:18px;width:330px;max-height:calc(100vh - 70px);
   display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);
-  border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.14);padding:12px 14px}
-.sechd{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;font-size:14px}
-.secmask{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line);font-weight:500}
+  border-radius:14px;box-shadow:var(--shadow);padding:12px 14px}
+.secpop:not([hidden]){animation:ce-pop .4s var(--ressort)}
+.sechd{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.sechd b{font:400 21px/1.2 var(--titre)}
+.secmask{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}
 .secaide{color:var(--dim);font-size:11px;margin:8px 0 2px}
 .seclist{overflow-y:auto;flex:1 1 auto;-webkit-overflow-scrolling:touch}
-.secrow{display:flex;align-items:center;gap:9px;padding:7px 2px;cursor:pointer;border-radius:6px}
-.secrow:hover{background:var(--bg)}
-.secrow .pt{width:9px;height:9px;border-radius:50%;flex:0 0 auto;background:var(--c)}
-.secrow .nm{flex:1;line-height:1.3}
+.secrow{display:flex;align-items:center;gap:9px;padding:6px;cursor:pointer;border-radius:9px}
+.secrow:hover{background:var(--accent-soft)}
+.secrow .pt{width:9px;height:9px;border-radius:3px;flex:0 0 auto;background:var(--c)}
+.secrow .nm{flex:1;font:400 16px/1.2 var(--titre)}
 .secrow.on .nm{color:var(--dim)}
 .secrow .nb{color:var(--dim);font-size:11px;font-variant-numeric:tabular-nums}
-.secpop input[type=checkbox]{width:17px;height:17px;margin:0;accent-color:#5b7ca8;flex:0 0 auto}
-.secreset{margin-top:10px;align-self:flex-start;font-size:12px;color:var(--dim)}
+.secpop input[type=checkbox]{width:17px;height:17px;margin:0;accent-color:var(--accent);flex:0 0 auto}
+.secreset{margin-top:10px;align-self:flex-start;color:var(--dim)}
 @media (max-width:700px){
-  .secfond{background:rgba(0,0,0,.3)}
-  .secpop{top:auto;left:0;right:0;bottom:0;width:auto;max-height:75vh;border-radius:16px 16px 0 0;
+  .secfond{background:rgba(42,28,16,.34)}
+  .secpop{top:auto;left:0;right:0;bottom:0;width:auto;max-height:75vh;border-radius:18px 18px 0 0;
     border-bottom:0;padding:14px 16px calc(14px + env(safe-area-inset-bottom))}
-  .secrow{padding:10px 2px;font-size:14px}
+  .secrow{padding:9px 6px}
+  .secrow .nm{font-size:17px}
   .secpop input[type=checkbox]{width:20px;height:20px}
 }
 @media (max-width:700px){
   button,a.btn{padding:6px 12px}
+  header button.icon,header #refresh,header #add{width:34px;height:34px}
   body.day .meta{margin-left:auto}
 }
+/* fenêtre étroite : le titre se raccourcit pour que les boutons tiennent sur une ligne */
+@media (min-width:700px) and (max-width:1080px){
+  h1 .long{display:none}
+  h1 .court{display:inline}
+  .range{margin-left:2px}
+}
+/* petite fenêtre : colonnes serrées, l'heure et le badge doivent tenir côte à côte */
+@media (min-width:700px) and (max-width:900px){
+  .ev{padding-left:5px;padding-right:4px}
+  .ev .hd{gap:3px}
+  .ev .t{font-size:9px;letter-spacing:-.01em}
+  .ev .b{font-size:8px;padding:0 3px;letter-spacing:0}
+  .ev .n{font-size:13.5px}
+  .ev .r{font-size:10px;padding-right:15px}
+}
+/* animations du cahier : les fiches arrivent quand on change de semaine ou de jour (pas à
+   chaque rafraîchissement d'arrière-plan) */
+@keyframes ce-up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes ce-pop{from{opacity:0;transform:translateY(18px) scale(.95)}to{opacity:1;transform:none}}
+.wrap.entree .ev,.wrap.entree .dcard{animation:ce-up .45s var(--ressort) backwards}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 
 <header>
-  <h1>EDT</h1>
+  <h1><span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span><span class="long">Emploi du <em>temps</em></span><span class="court"><em>EDT</em></span></h1>
   <span class="range" id="range"></span>
   <span class="sp"></span>
   <span class="meta" id="meta"></span>
@@ -283,29 +368,29 @@ window.EDTPlan = (function(){
   const MAP = "<path class=\"mp-av\" d=\"M340 828C350 823.3 382 808.7 400 800C418 791.3 430.5 786.3 448 776C465.5 765.7 486.3 750.8 505 738C523.7 725.2 540.8 712.8 560 699C579.2 685.2 598.3 671 620 655C641.7 639 678.3 611.7 690 603\"/><path class=\"mp-av2\" d=\"M340 828C350 823.3 382 808.7 400 800C418 791.3 430.5 786.3 448 776C465.5 765.7 486.3 750.8 505 738C523.7 725.2 540.8 712.8 560 699C579.2 685.2 598.3 671 620 655C641.7 639 678.3 611.7 690 603\"/><path class=\"mp-park\" d=\"M20 590C21.2 581.7 24.2 563 27 540C29.8 517 33.7 482.3 37 452C40.3 421.7 43.7 388.3 47 358C50.3 327.7 53.2 296 57 270C60.8 244 65.5 230.2 70 202C74.5 173.8 77.7 125.7 84 101C90.3 76.3 97.3 65.8 108 54C118.7 42.2 129 37.3 148 30C167 22.7 196.2 13.8 222 10C247.8 6.2 273.8 5.8 303 7C332.2 8.2 367.8 10.3 397 17C426.2 23.7 455.5 35.2 478 47C500.5 58.8 518.5 77.2 532 88C545.5 98.8 548.3 98.7 559 112C569.7 125.3 586.3 149.7 596 168C605.7 186.3 611.8 202.8 617 222C622.2 241.2 626 266.2 627 283C628 299.8 625.8 307.3 623 323C620.2 338.7 615.5 362.5 610 377C604.5 391.5 597.3 396.3 590 410C582.7 423.7 572.3 445.3 566 459C559.7 472.7 551 483.8 552 492C553 500.2 565.7 500 572 508C578.3 516 585.3 528 590 540C594.7 552 599.5 566.7 600 580C600.5 593.3 598 607.7 593 620C588 632.3 577.3 645 570 654C562.7 663 560.3 666 549 674C537.7 682 517.7 691.7 502 702C486.3 712.3 471.8 724.7 455 736C438.2 747.3 418.5 758.8 401 770C383.5 781.2 358.5 797.5 350 803L296 764L250 730L208 680L158 644L88 622Z\"/><rect class=\"mp-stade\" x=\"124\" y=\"280\" width=\"128\" height=\"223\" rx=\"2\"/><rect class=\"mp-piste\" x=\"146\" y=\"314\" width=\"84\" height=\"155\" rx=\"42\"/><rect class=\"mp-piste\" x=\"160\" y=\"330\" width=\"56\" height=\"123\" rx=\"28\"/><path class=\"mp-pond\" d=\"M468 313C468.5 313.2 470.3 309.8 471 314C471.7 318.2 472.3 331.8 472 338C471.7 344.2 470.3 347.3 469 351C467.7 354.7 465.8 357.8 464 360C462.2 362.2 459 362.3 458 364C457 365.7 458.8 367.2 458 370C457.2 372.8 454.3 378.7 453 381C451.7 383.3 451.8 383.7 450 384C448.2 384.3 443.7 383.8 442 383C440.3 382.2 440 380 440 379C440 378 441.5 379 442 377C442.5 375 443.3 369 443 367C442.7 365 440.5 366 440 365C439.5 364 436.5 365 440 361C443.5 357 457.3 344.8 461 341C464.7 337.2 461.5 338.5 462 338C462.5 337.5 463 342.2 464 338C465 333.8 467.3 317.2 468 313\"/><g class=\"mp-rc\"><path d=\"M316.5 546.5C318.2 547.2 317 548 326.9 550.9C336.8 553.8 366 560.8 376 563.9C386 567 377.5 561.3 386.7 569.6C395.9 577.9 421.9 603.7 431 613.6C440.1 623.5 438.5 623.9 441.6 629.2C444.7 634.6 448.2 643 449.5 645.7\" stroke-width=\"5.3\"/><path d=\"M108.8 251.5C109.4 251.3 109.1 250.6 112.5 250.1C115.9 249.6 125.6 249 129.3 248.5C133 248 131.6 248.6 134.7 247.2C137.8 245.8 142.8 241.7 147.8 239.9C152.8 238.1 158.1 238.5 164.7 236.6C171.3 234.7 183.7 229.8 187.5 228.5\" stroke-width=\"5.8\"/><path d=\"M551.5 247.5C554.9 246.7 567.4 243.6 571.9 242.8C576.4 242.1 577 242.7 578.5 243C580 243.3 579.9 243.4 581.1 244.5C582.3 245.6 583 245.6 585.5 249.8C588 254 593.8 264.1 596.2 269.6C598.7 275.1 599.1 277.1 600.2 282.7C601.3 288.3 602.8 298.1 603 303C603.2 307.9 602.9 307.3 601.3 312.4C599.7 317.5 594.8 330 593.5 333.5\" stroke-width=\"6.8\"/><path d=\"M118.5 75.4C118.5 80.3 118.3 95.7 118.7 104.7C119.1 113.8 120.1 123.9 120.7 129.7C121.3 135.5 122.2 137.9 122.5 139.5\" stroke-width=\"6.8\"/><path d=\"M122.5 139.5C123 140.1 125.1 141.7 125.8 143.1C126.5 144.5 126.2 141.5 126.9 147.8C127.6 154.1 129.3 174.1 129.7 181.1C130.1 188.1 131 184 129.2 189.6C127.3 195.2 121.6 207 118.6 214.7C115.6 222.4 112.8 229.7 111.2 235.8C109.6 241.9 109.3 243.9 108.8 251.5C108.3 259.1 109.5 274 108.3 281.3C107.1 288.6 103.8 290 101.8 295.3C99.8 300.6 98.2 307.6 96.1 313.3C94 319.1 90.2 325.9 89 329.8C87.8 333.8 88.4 332.6 88.7 337C89 341.4 89.4 348.1 90.8 356.2C92.2 364.3 96.1 378.7 97.1 385.6C98.1 392.6 98.6 390.5 96.7 397.9C94.8 405.3 88.6 420.5 85.5 430.1C82.4 439.7 79.8 448 78.2 455.5C76.6 463 76.6 470.3 75.8 475.2C75 480.1 75.3 479.6 73.4 484.7C71.5 489.8 68.1 498.9 64.6 505.8C61.1 512.7 54.9 521.3 52.6 525.9C50.3 530.5 51.1 530.7 50.8 533.2C50.5 535.7 50.4 538.3 50.7 540.9C51 543.5 51.2 545 52.7 548.8C54.2 552.5 58.2 559.4 59.9 563.4C61.6 567.4 61.9 570.1 62.9 572.7C63.9 575.3 64.6 577 66 578.9C67.4 580.8 66.9 580.5 71.4 584.2C75.9 587.9 87.2 597 93.1 601.1C98.9 605.2 99.2 605.7 106.5 608.7C113.8 611.8 129.8 617.2 136.8 619.4C143.8 621.6 145.2 622.2 148.5 621.9C151.8 621.6 155.4 618.2 156.8 617.5\" stroke-width=\"6.8\"/><path d=\"M316.3 528.6C315.7 528.4 316.2 527.3 312.8 527.2C309.4 527.1 302.5 528.7 296 528C289.5 527.3 280.3 526.2 274 523C267.7 519.8 260.7 511.3 258 509\" stroke-width=\"6.8\"/><path d=\"M319.5 471.5C319.1 474.1 317.5 480 316.9 487.1C316.3 494.2 315.9 504.1 315.8 514C315.7 523.9 316.4 541.1 316.5 546.5\" stroke-width=\"6.8\"/><path d=\"M241.5 169.5C243.7 167.9 250.4 162.3 254.9 159.9C259.4 157.5 263.3 157.2 268.4 155.1C273.5 152.9 277.8 149.3 285.6 147C293.4 144.7 307.7 142.1 315.2 141C322.7 139.9 327 140.6 330.6 140.2C334.2 139.8 335 138.6 336.6 138.6C338.2 138.6 339.4 139.8 340 140\" stroke-width=\"7.8\"/><path d=\"M400.6 148.3C401.1 148.4 398.4 149 403.3 149.1C408.2 149.2 422.6 148.2 430.1 148.8C437.7 149.4 444.2 151.8 448.6 152.5C453 153.2 455.4 152.9 456.7 153\" stroke-width=\"7.8\"/><path d=\"M258 509C256.6 509.7 252.4 512.3 249.6 513.2C246.8 514.1 250.6 514.9 241.2 514.5C231.8 514.1 206.7 511.4 193.2 510.9C179.7 510.4 167.2 511.1 160.3 511.5C153.5 511.9 154.7 512.7 152.1 513.6C149.5 514.5 147 515.7 144.6 517.1C142.2 518.5 139.9 520.2 137.9 522.2C135.9 524.2 134.2 525.8 132.4 528.8C130.6 531.8 128.2 536.8 127.2 540C126.2 543.2 126.2 545.4 126.2 548.3C126.2 551.2 126.2 553.8 126.9 557.2C127.6 560.6 128.7 565.2 130.1 568.6C131.5 572 132.6 573.8 135.3 577.8C138 581.8 143.8 587.8 146.4 592.8C149 597.8 149.6 604.3 150.7 607.7C151.8 611.1 152.1 611.5 153.1 613.1C154.1 614.7 155.4 616.2 156.8 617.5C158.2 618.8 157.7 619.2 161.5 620.6C165.3 622 177.1 624.2 179.8 625.7C182.5 627.2 178.2 629 177.9 629.7\" stroke-width=\"7.8\"/><path d=\"M316.5 546.5C316.4 549.8 315.8 561.5 315.7 566C315.6 570.5 315.8 570.9 316.2 573.4C316.6 575.9 317.2 578.4 318.1 580.9C319 583.4 317.9 583.3 321.5 588.2C325.1 593.1 332.3 602 339.7 610.5C347.1 619 360.8 633.3 365.9 639.2C371 645.1 369.4 644.2 370.4 645.9C371.4 647.6 371.4 647.7 371.7 649.5C372 651.3 372.5 653 372.2 656.6C371.9 660.2 370.1 664.9 370 671.3C369.9 677.7 371.5 687.7 371.4 695.1C371.3 702.5 369.3 710.4 369.4 715.9C369.5 721.4 370.4 723.8 372 727.9C373.6 732 377.3 736.6 378.8 740.7C380.3 744.8 380.5 750.4 380.8 752.3\" stroke-width=\"7.8\"/><path d=\"M175.8 624.9C176.2 625.7 171.4 623 177.9 629.7C184.4 636.4 201.7 650.8 215 665C228.3 679.2 243.8 701.5 258 715C272.2 728.5 283 739.5 300 746C317 752.5 345.8 753 360 754C374.2 755 380.8 752.3 385 752\" stroke-width=\"8.8\"/><path d=\"M425.6 112C426.7 114.7 430.1 124.1 432 127.9C433.9 131.7 434 131.8 436.8 135C439.6 138.2 444.4 143.3 449 147.3C453.6 151.3 460.1 153.9 464.4 158.9C468.6 163.9 471.7 171.6 474.5 177.6C477.3 183.6 478.3 189.1 481.2 195.2C484.1 201.3 487.4 203.5 491.7 214.3C496 225.1 503.9 249.4 507.1 260.2C510.3 271 510.7 274.5 511 279C511.3 283.5 511.2 283.5 508.8 287.3C506.4 291.1 498.5 299.5 496.4 301.9\" stroke-width=\"8.8\"/><path d=\"M502.6 335.3C503.6 335.4 502.4 334.2 508.3 336.1C514.2 338 530.9 344.5 537.8 346.5C544.7 348.5 546.5 348.1 549.6 348.1C552.7 348.2 554.2 347.4 556.1 346.8C558 346.2 556.8 347.2 560.7 344.7C564.6 342.1 576.4 333.7 579.5 331.5\" stroke-width=\"8.8\"/><path d=\"M475.5 433.4C477.2 436.4 481.3 445.2 485.6 451.4C489.9 457.6 496.6 463.1 501.2 470.5C505.8 477.9 509.6 489.5 513.4 495.5C517.2 501.5 522.4 504.5 524.2 506.3\" stroke-width=\"8.8\"/><path d=\"M122.5 139.5C122.4 139.3 100.8 137.8 122 138.1C143.2 138.3 220.3 140.5 250 141C279.7 141.5 282.3 141.3 300 141C317.7 140.7 345.2 138.9 356 139.2C366.8 139.4 363.1 141.9 364.5 142.5\" stroke-width=\"10.8\"/><path d=\"M364.5 142.5C367.1 142.7 374.8 143.1 380.1 143.9C385.4 144.7 391.1 146.6 396.1 147.5C401.1 148.4 406.5 148.5 409.9 149.3C413.3 150.1 415.2 151.3 416.7 152.2C418.2 153.1 417.9 153 418.8 154.5C419.7 156 420.2 155.1 422 161C423.8 166.9 426 180.9 429.7 190.1C433.4 199.3 439.5 208.9 444 216.3C448.5 223.8 453.4 230.6 456.6 234.8C459.9 239 460.1 238.6 463.5 241.7C466.9 244.8 474.7 250.9 477.2 253.1C479.7 255.3 477.3 251.8 478.3 255C479.3 258.2 480 264.8 483 272.6C486 280.4 493.2 293.9 496.4 301.9C499.5 309.9 500.8 315.9 501.9 320.8C503 325.7 502.8 326.4 502.8 331.5C502.8 336.6 502.5 345 501.9 351.5C501.3 358 499.3 363.3 499.2 370.3C499.1 377.3 501.1 388.9 501.4 393.3C501.7 397.7 501.4 395.3 500.8 396.8C500.2 398.3 500.5 399.2 498.1 402.2C495.7 405.2 489.5 411 486.3 414.6C483.1 418.2 480.6 421.8 479 424C477.4 426.2 477.6 426.1 476.9 428C476.2 429.9 475.6 433.7 475 435.2C474.4 436.7 478.1 434.7 473.5 436.8C468.9 438.9 455.6 443.5 447.3 447.8C439 452.1 429.3 459.2 423.5 462.6C417.7 466 416.8 466.3 412.5 468.1C408.2 469.9 402.7 472.2 397.5 473.6C392.3 475 387.8 475.9 381.2 476.2C374.6 476.5 368.2 476.1 357.9 475.3C347.6 474.5 325.9 472.1 319.5 471.5\" stroke-width=\"10.8\"/><path d=\"M385 752C385.7 752.6 386.6 758 389.2 755.5C391.8 753 396.6 744.4 400.4 736.8C404.1 729.2 408.6 716.1 411.7 710.1C414.8 704.1 414.8 705.1 418.8 700.7C422.8 696.3 432.1 689.3 435.7 683.7C439.3 678.1 438.5 673.1 440.7 667.2C442.9 661.3 447.6 654 449 648.5C450.4 643 448.6 637.9 448.8 634.2C449 630.5 445.8 633.7 450.2 626.5C454.6 619.3 468.8 599.9 475.3 591C481.8 582.1 486.2 577.5 489.2 573.2C492.2 568.9 492 568.1 493.2 565C494.4 561.9 494.9 558.5 496.3 554.8C497.7 551 498.9 547.2 501.7 542.5C504.5 537.8 509.7 532.3 513.2 526.6C516.7 520.9 519.6 513.9 522.9 508.4C526.2 502.9 530.1 498.1 532.9 493.6C535.7 489.1 535.7 489.7 539.6 481.6C543.5 473.6 551.7 456.6 556.1 445.3C560.5 434 563.4 423.8 566.1 414C568.8 404.2 570 394.3 572.5 386.8C575 379.3 577.7 378 581.2 369.1C584.7 360.2 591.5 339.4 593.5 333.5\" stroke-width=\"10.8\"/></g><g class=\"mp-rf\"><path d=\"M316.5 546.5C318.2 547.2 317 548 326.9 550.9C336.8 553.8 366 560.8 376 563.9C386 567 377.5 561.3 386.7 569.6C395.9 577.9 421.9 603.7 431 613.6C440.1 623.5 438.5 623.9 441.6 629.2C444.7 634.6 448.2 643 449.5 645.7\" stroke-width=\"3.5\"/><path d=\"M108.8 251.5C109.4 251.3 109.1 250.6 112.5 250.1C115.9 249.6 125.6 249 129.3 248.5C133 248 131.6 248.6 134.7 247.2C137.8 245.8 142.8 241.7 147.8 239.9C152.8 238.1 158.1 238.5 164.7 236.6C171.3 234.7 183.7 229.8 187.5 228.5\" stroke-width=\"4\"/><path d=\"M551.5 247.5C554.9 246.7 567.4 243.6 571.9 242.8C576.4 242.1 577 242.7 578.5 243C580 243.3 579.9 243.4 581.1 244.5C582.3 245.6 583 245.6 585.5 249.8C588 254 593.8 264.1 596.2 269.6C598.7 275.1 599.1 277.1 600.2 282.7C601.3 288.3 602.8 298.1 603 303C603.2 307.9 602.9 307.3 601.3 312.4C599.7 317.5 594.8 330 593.5 333.5\" stroke-width=\"5\"/><path d=\"M118.5 75.4C118.5 80.3 118.3 95.7 118.7 104.7C119.1 113.8 120.1 123.9 120.7 129.7C121.3 135.5 122.2 137.9 122.5 139.5\" stroke-width=\"5\"/><path d=\"M122.5 139.5C123 140.1 125.1 141.7 125.8 143.1C126.5 144.5 126.2 141.5 126.9 147.8C127.6 154.1 129.3 174.1 129.7 181.1C130.1 188.1 131 184 129.2 189.6C127.3 195.2 121.6 207 118.6 214.7C115.6 222.4 112.8 229.7 111.2 235.8C109.6 241.9 109.3 243.9 108.8 251.5C108.3 259.1 109.5 274 108.3 281.3C107.1 288.6 103.8 290 101.8 295.3C99.8 300.6 98.2 307.6 96.1 313.3C94 319.1 90.2 325.9 89 329.8C87.8 333.8 88.4 332.6 88.7 337C89 341.4 89.4 348.1 90.8 356.2C92.2 364.3 96.1 378.7 97.1 385.6C98.1 392.6 98.6 390.5 96.7 397.9C94.8 405.3 88.6 420.5 85.5 430.1C82.4 439.7 79.8 448 78.2 455.5C76.6 463 76.6 470.3 75.8 475.2C75 480.1 75.3 479.6 73.4 484.7C71.5 489.8 68.1 498.9 64.6 505.8C61.1 512.7 54.9 521.3 52.6 525.9C50.3 530.5 51.1 530.7 50.8 533.2C50.5 535.7 50.4 538.3 50.7 540.9C51 543.5 51.2 545 52.7 548.8C54.2 552.5 58.2 559.4 59.9 563.4C61.6 567.4 61.9 570.1 62.9 572.7C63.9 575.3 64.6 577 66 578.9C67.4 580.8 66.9 580.5 71.4 584.2C75.9 587.9 87.2 597 93.1 601.1C98.9 605.2 99.2 605.7 106.5 608.7C113.8 611.8 129.8 617.2 136.8 619.4C143.8 621.6 145.2 622.2 148.5 621.9C151.8 621.6 155.4 618.2 156.8 617.5\" stroke-width=\"5\"/><path d=\"M316.3 528.6C315.7 528.4 316.2 527.3 312.8 527.2C309.4 527.1 302.5 528.7 296 528C289.5 527.3 280.3 526.2 274 523C267.7 519.8 260.7 511.3 258 509\" stroke-width=\"5\"/><path d=\"M319.5 471.5C319.1 474.1 317.5 480 316.9 487.1C316.3 494.2 315.9 504.1 315.8 514C315.7 523.9 316.4 541.1 316.5 546.5\" stroke-width=\"5\"/><path d=\"M241.5 169.5C243.7 167.9 250.4 162.3 254.9 159.9C259.4 157.5 263.3 157.2 268.4 155.1C273.5 152.9 277.8 149.3 285.6 147C293.4 144.7 307.7 142.1 315.2 141C322.7 139.9 327 140.6 330.6 140.2C334.2 139.8 335 138.6 336.6 138.6C338.2 138.6 339.4 139.8 340 140\" stroke-width=\"6\"/><path d=\"M400.6 148.3C401.1 148.4 398.4 149 403.3 149.1C408.2 149.2 422.6 148.2 430.1 148.8C437.7 149.4 444.2 151.8 448.6 152.5C453 153.2 455.4 152.9 456.7 153\" stroke-width=\"6\"/><path d=\"M258 509C256.6 509.7 252.4 512.3 249.6 513.2C246.8 514.1 250.6 514.9 241.2 514.5C231.8 514.1 206.7 511.4 193.2 510.9C179.7 510.4 167.2 511.1 160.3 511.5C153.5 511.9 154.7 512.7 152.1 513.6C149.5 514.5 147 515.7 144.6 517.1C142.2 518.5 139.9 520.2 137.9 522.2C135.9 524.2 134.2 525.8 132.4 528.8C130.6 531.8 128.2 536.8 127.2 540C126.2 543.2 126.2 545.4 126.2 548.3C126.2 551.2 126.2 553.8 126.9 557.2C127.6 560.6 128.7 565.2 130.1 568.6C131.5 572 132.6 573.8 135.3 577.8C138 581.8 143.8 587.8 146.4 592.8C149 597.8 149.6 604.3 150.7 607.7C151.8 611.1 152.1 611.5 153.1 613.1C154.1 614.7 155.4 616.2 156.8 617.5C158.2 618.8 157.7 619.2 161.5 620.6C165.3 622 177.1 624.2 179.8 625.7C182.5 627.2 178.2 629 177.9 629.7\" stroke-width=\"6\"/><path d=\"M316.5 546.5C316.4 549.8 315.8 561.5 315.7 566C315.6 570.5 315.8 570.9 316.2 573.4C316.6 575.9 317.2 578.4 318.1 580.9C319 583.4 317.9 583.3 321.5 588.2C325.1 593.1 332.3 602 339.7 610.5C347.1 619 360.8 633.3 365.9 639.2C371 645.1 369.4 644.2 370.4 645.9C371.4 647.6 371.4 647.7 371.7 649.5C372 651.3 372.5 653 372.2 656.6C371.9 660.2 370.1 664.9 370 671.3C369.9 677.7 371.5 687.7 371.4 695.1C371.3 702.5 369.3 710.4 369.4 715.9C369.5 721.4 370.4 723.8 372 727.9C373.6 732 377.3 736.6 378.8 740.7C380.3 744.8 380.5 750.4 380.8 752.3\" stroke-width=\"6\"/><path d=\"M175.8 624.9C176.2 625.7 171.4 623 177.9 629.7C184.4 636.4 201.7 650.8 215 665C228.3 679.2 243.8 701.5 258 715C272.2 728.5 283 739.5 300 746C317 752.5 345.8 753 360 754C374.2 755 380.8 752.3 385 752\" stroke-width=\"7\"/><path d=\"M425.6 112C426.7 114.7 430.1 124.1 432 127.9C433.9 131.7 434 131.8 436.8 135C439.6 138.2 444.4 143.3 449 147.3C453.6 151.3 460.1 153.9 464.4 158.9C468.6 163.9 471.7 171.6 474.5 177.6C477.3 183.6 478.3 189.1 481.2 195.2C484.1 201.3 487.4 203.5 491.7 214.3C496 225.1 503.9 249.4 507.1 260.2C510.3 271 510.7 274.5 511 279C511.3 283.5 511.2 283.5 508.8 287.3C506.4 291.1 498.5 299.5 496.4 301.9\" stroke-width=\"7\"/><path d=\"M502.6 335.3C503.6 335.4 502.4 334.2 508.3 336.1C514.2 338 530.9 344.5 537.8 346.5C544.7 348.5 546.5 348.1 549.6 348.1C552.7 348.2 554.2 347.4 556.1 346.8C558 346.2 556.8 347.2 560.7 344.7C564.6 342.1 576.4 333.7 579.5 331.5\" stroke-width=\"7\"/><path d=\"M475.5 433.4C477.2 436.4 481.3 445.2 485.6 451.4C489.9 457.6 496.6 463.1 501.2 470.5C505.8 477.9 509.6 489.5 513.4 495.5C517.2 501.5 522.4 504.5 524.2 506.3\" stroke-width=\"7\"/><path d=\"M122.5 139.5C122.4 139.3 100.8 137.8 122 138.1C143.2 138.3 220.3 140.5 250 141C279.7 141.5 282.3 141.3 300 141C317.7 140.7 345.2 138.9 356 139.2C366.8 139.4 363.1 141.9 364.5 142.5\" stroke-width=\"9\"/><path d=\"M364.5 142.5C367.1 142.7 374.8 143.1 380.1 143.9C385.4 144.7 391.1 146.6 396.1 147.5C401.1 148.4 406.5 148.5 409.9 149.3C413.3 150.1 415.2 151.3 416.7 152.2C418.2 153.1 417.9 153 418.8 154.5C419.7 156 420.2 155.1 422 161C423.8 166.9 426 180.9 429.7 190.1C433.4 199.3 439.5 208.9 444 216.3C448.5 223.8 453.4 230.6 456.6 234.8C459.9 239 460.1 238.6 463.5 241.7C466.9 244.8 474.7 250.9 477.2 253.1C479.7 255.3 477.3 251.8 478.3 255C479.3 258.2 480 264.8 483 272.6C486 280.4 493.2 293.9 496.4 301.9C499.5 309.9 500.8 315.9 501.9 320.8C503 325.7 502.8 326.4 502.8 331.5C502.8 336.6 502.5 345 501.9 351.5C501.3 358 499.3 363.3 499.2 370.3C499.1 377.3 501.1 388.9 501.4 393.3C501.7 397.7 501.4 395.3 500.8 396.8C500.2 398.3 500.5 399.2 498.1 402.2C495.7 405.2 489.5 411 486.3 414.6C483.1 418.2 480.6 421.8 479 424C477.4 426.2 477.6 426.1 476.9 428C476.2 429.9 475.6 433.7 475 435.2C474.4 436.7 478.1 434.7 473.5 436.8C468.9 438.9 455.6 443.5 447.3 447.8C439 452.1 429.3 459.2 423.5 462.6C417.7 466 416.8 466.3 412.5 468.1C408.2 469.9 402.7 472.2 397.5 473.6C392.3 475 387.8 475.9 381.2 476.2C374.6 476.5 368.2 476.1 357.9 475.3C347.6 474.5 325.9 472.1 319.5 471.5\" stroke-width=\"9\"/><path d=\"M385 752C385.7 752.6 386.6 758 389.2 755.5C391.8 753 396.6 744.4 400.4 736.8C404.1 729.2 408.6 716.1 411.7 710.1C414.8 704.1 414.8 705.1 418.8 700.7C422.8 696.3 432.1 689.3 435.7 683.7C439.3 678.1 438.5 673.1 440.7 667.2C442.9 661.3 447.6 654 449 648.5C450.4 643 448.6 637.9 448.8 634.2C449 630.5 445.8 633.7 450.2 626.5C454.6 619.3 468.8 599.9 475.3 591C481.8 582.1 486.2 577.5 489.2 573.2C492.2 568.9 492 568.1 493.2 565C494.4 561.9 494.9 558.5 496.3 554.8C497.7 551 498.9 547.2 501.7 542.5C504.5 537.8 509.7 532.3 513.2 526.6C516.7 520.9 519.6 513.9 522.9 508.4C526.2 502.9 530.1 498.1 532.9 493.6C535.7 489.1 535.7 489.7 539.6 481.6C543.5 473.6 551.7 456.6 556.1 445.3C560.5 434 563.4 423.8 566.1 414C568.8 404.2 570 394.3 572.5 386.8C575 379.3 577.7 378 581.2 369.1C584.7 360.2 591.5 339.4 593.5 333.5\" stroke-width=\"9\"/></g><path class=\"mp-b\" id=\"mp-DESCARTES\" d=\"M188 50L299 52L299 55L313 55L313 53L388 53L391 69L416 69L417 87L427 85L431 96L421 100L424 113L367 112L366 88L314 87L312 108L306 110L291 110L284 108L282 102L276 102L274 113L249 113L247 122L243 122L242 128L162 127L161 84L151 83L151 57L187 57Z\"/><path class=\"mp-b\" id=\"mp-LAVOISIER\" d=\"M161 156L221 157L222 160L236 158L236 172L244 178L259 221L258 226L244 230L242 236L227 236L221 229L209 195L193 195L193 210L175 212L172 217L159 217Z\"/><path class=\"mp-b\" id=\"mp-BU\" d=\"M266 344L320 346L316 455L305 455L305 461L314 461L315 478L310 478L310 485L315 505L264 520L258 495L276 491L275 480L262 481L261 464L270 463L269 454L262 453L262 446L269 445L269 437L263 436L263 429L269 429L269 420L263 420L263 413L270 412L270 404L264 403L264 397L271 396L271 388L265 387L264 380L271 379L271 371L265 370L264 363L272 362L272 355L265 354Z\"/><path class=\"mp-b\" id=\"mp-FERMAT\" d=\"M151 548L272 552L286 559L296 574L297 580L281 592L281 597L296 612L301 612L320 594L363 642L345 660L345 664L359 680L347 692L350 704L324 728L310 728L306 717L296 714L292 702L325 680L325 674L313 661L305 662L283 684L270 685L265 673L256 671L251 658L284 636L282 628L271 617L266 617L242 640L229 641L224 628L215 627L210 614L242 593L242 587L232 576L224 574L202 596L198 596L193 592L185 594L183 580L172 581L166 566L156 564L150 551Z\"/><path class=\"mp-b\" id=\"mp-JOLIOT\" d=\"M473 82L497 138L443 151L425 101Z\"/><path class=\"mp-b\" id=\"mp-GERMAIN\" d=\"M476 147L498 139L566 322L543 331Z\"/><path class=\"mp-b\" id=\"mp-CROUS\" d=\"M540 257L579 244L597 300L592 318L577 324L566 322Z\"/><path class=\"mp-b\" id=\"mp-BUFFON\" d=\"M553 524L574 541L479 656L461 640Z\"/><path class=\"mp-b\" id=\"mp-PANHARD\" d=\"M515 407L534 443L505 456L488 420Z\"/><text class=\"mp-t stade\" x=\"188\" y=\"391\">STADE</text><text class=\"mp-t\" id=\"mpt-DESCARTES\" style=\"font-size:8px\" transform=\"translate(287 88) rotate(0)\">DESCARTES</text><text class=\"mp-t\" id=\"mpt-LAVOISIER\" style=\"font-size:8px\" transform=\"translate(209 190) rotate(0)\">LAVOISIER</text><text class=\"mp-t\" id=\"mpt-JOLIOT\" style=\"font-size:8px\" transform=\"translate(461 116) rotate(0)\">J-C</text><text class=\"mp-t\" id=\"mpt-GERMAIN\" style=\"font-size:8px\" transform=\"translate(520 235) rotate(70)\">GERMAIN</text><text class=\"mp-t\" id=\"mpt-BU\" style=\"font-size:8px\" transform=\"translate(288 432) rotate(0)\">BU</text><text class=\"mp-t\" id=\"mpt-FERMAT\" style=\"font-size:8px\" transform=\"translate(264 614) rotate(0)\">FERMAT</text><text class=\"mp-t\" id=\"mpt-BUFFON\" style=\"font-size:8px\" transform=\"translate(517 590) rotate(-30)\">BUFFON</text>";
   { const st=document.createElement("style"); st.textContent=`
       .mapbtn{position:absolute;right:4px;bottom:4px;width:20px;height:20px;padding:0;border:0;border-radius:50%;
-        background:rgba(0,0,0,.07);color:var(--dim);display:flex;align-items:center;justify-content:center;cursor:pointer}
-      .mapbtn:hover{background:rgba(0,0,0,.14);color:var(--fg)}
+        background:rgba(60,38,18,.08);color:var(--dim);display:flex;align-items:center;justify-content:center;cursor:pointer}
+      .mapbtn:hover{background:var(--accent-soft);color:var(--accent)}
       .mapbtn svg{width:12px;height:12px;display:block}
       .dcard{position:relative}
       .dcard .mapbtn{right:8px;bottom:8px;width:26px;height:26px}
       .dcard .mapbtn svg{width:15px;height:15px}
-      .mapovl{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;padding:12px}
+      .mapovl{position:fixed;inset:0;z-index:60;background:rgba(42,28,16,.55);display:flex;align-items:center;justify-content:center;padding:12px}
       .mapovl[hidden]{display:none}
-      .mapdlg{background:#fff;border-radius:16px;overflow:hidden;position:relative;line-height:0}
-      .mapdlg .mapx{position:absolute;top:8px;right:8px;z-index:2;width:30px;height:30px;padding:0;border:0;border-radius:50%;background:#eee;color:#111;font-size:17px;line-height:1;cursor:pointer}
-      .mapdlg svg{display:block;aspect-ratio:652/826;height:auto;width:min(94vw,calc(90vh * 652 / 826),680px);background:#fff}
-      .mp-park{fill:#efefef;stroke:#d9d9d9;stroke-width:1}
-      .mp-av{fill:none;stroke:#dcdcdc;stroke-width:15;stroke-linecap:butt}
-      .mp-av2{fill:none;stroke:#f7f7f7;stroke-width:13;stroke-linecap:butt}
-      .mp-stade{fill:#f8f8f8;stroke:#cfcfcf;stroke-width:1}
-      .mp-piste{fill:none;stroke:#dddddd;stroke-width:1}
-      .mp-pond{fill:#dcdcdc}
-      .mp-rc path{fill:none;stroke:#cdcdcd;stroke-linecap:round;stroke-linejoin:round}
-      .mp-rf path{fill:none;stroke:#fff;stroke-linecap:round;stroke-linejoin:round}
-      .mp-b{fill:#b7b7b7;stroke:#878787;stroke-width:.9;stroke-linejoin:round}
-      .mp-b.on{stroke:#111;stroke-width:1.6}
-      .mp-t{font:600 8px -apple-system,system-ui,sans-serif;fill:#fff;text-anchor:middle;dominant-baseline:central;letter-spacing:.05em;pointer-events:none}
-      .mp-t.stade{fill:#a5a5a5}`; document.head.appendChild(st); }   // le CSS (bouton) doit exister dès le chargement
+      .mapdlg{background:#F8F1E2;border-radius:16px;overflow:hidden;position:relative;line-height:0}
+      .mapdlg .mapx{position:absolute;top:8px;right:8px;z-index:2;width:30px;height:30px;padding:0;border:0;border-radius:50%;background:#F2E9D5;color:#2A241D;font-size:17px;line-height:1;cursor:pointer}
+      .mapdlg svg{display:block;aspect-ratio:652/826;height:auto;width:min(94vw,calc(90vh * 652 / 826),680px);background:#F8F1E2}
+      .mp-park{fill:#EFE5CF;stroke:#DDD0B4;stroke-width:1}
+      .mp-av{fill:none;stroke:#E0D3B8;stroke-width:15;stroke-linecap:butt}
+      .mp-av2{fill:none;stroke:#FBF6EA;stroke-width:13;stroke-linecap:butt}
+      .mp-stade{fill:#F3EBDA;stroke:#D3C5A8;stroke-width:1}
+      .mp-piste{fill:none;stroke:#DCCFB3;stroke-width:1}
+      .mp-pond{fill:#DCCFB4}
+      .mp-rc path{fill:none;stroke:#D3C4A5;stroke-linecap:round;stroke-linejoin:round}
+      .mp-rf path{fill:none;stroke:#FFFBF2;stroke-linecap:round;stroke-linejoin:round}
+      .mp-b{fill:#C4B597;stroke:#948563;stroke-width:.9;stroke-linejoin:round}
+      .mp-b.on{stroke:#2A241D;stroke-width:1.6}
+      .mp-t{font:600 8px ui-serif,Georgia,serif;fill:#FFF8EE;text-anchor:middle;dominant-baseline:central;letter-spacing:.05em;pointer-events:none}
+      .mp-t.stade{fill:#A99A7C}`; document.head.appendChild(st); }   // le CSS (bouton) doit exister dès le chargement
 
   let root=null, svgEl=null;
   function build(){
@@ -331,7 +416,7 @@ window.EDTPlan = (function(){
       const k=which(room); if(!k) return;
       build();
       svgEl.querySelectorAll(".mp-b").forEach(p=>{ p.classList.remove("on"); p.style.fill=""; });
-      const p=svgEl.querySelector("#mp-"+k); p.classList.add("on"); p.style.fill=color||"#e0562d";
+      const p=svgEl.querySelector("#mp-"+k); p.classList.add("on"); p.style.fill=color||"#993C1D";
       root.hidden=false;
     }
   };
@@ -357,24 +442,36 @@ const TITLE_KEYS = [
   [/MYMAA008|th[ée]orie de l.information/i, "MYMAA008"],
   [/TRAJET/i, "TRAJET"]
 ];
+// Mêmes couleurs que dans le Cahier d'encre (palette « papier chaud ») : un cours a la même
+// teinte dans les deux applis.
 const COLORS = {
-  MYANM007:"#2f7ae5", MYANM001:"#d2691e", MYANM009:"#7b53c1", MYMAS001:"#1f9e6e",
-  MYANM011:"#c2417a", MSANGS1:"#4b7f52",  MYMAS006:"#8a7a2f"
+  MYANM007:"#993C1D",   // Inférence statistique
+  MYANM001:"#4F6E8A",   // Optimisation numérique
+  MYANM009:"#12805C",   // Analyse hilbertienne
+  MYANM011:"#C0392B",   // Analyse convexe
+  MYMAS001:"#B26A00",   // Probabilités
+  MYMAA006:"#9C3F86",   // Analyse d'algorithmes
+  MSANGS1: "#3F7A8C",   // Anglais
+  MYMAS006:"#6B7185",   // Séminaire invité
+  MYANM008:"#D4537E",   // Calcul scientifique
+  MYANM004:"#0F6E56",   // Méthodes numériques avancées
+  MYANM003:"#534AB7",   // Analyse des EDP
+  MYANM013:"#993C1D"    // EDP en physique
 };
 // Couleur du badge par type de séance (indépendante de la couleur du module)
 const CAT_COLORS = {
-  "CM/TD": "#5b7ca8",          // le cas courant : bleu ardoise, discret
-  "CM":    "#1f9e6e",          // cours magistral seul : vert
-  "TD":    "#a8790f",          // TD seul : ambre, distinct du CM
-  "Contrôle continu": "#c0392b",
-  "CC":    "#c0392b",
-  "Séminaire": "#7b53c1",
-  "Perso":  "#0f8b8d",
-  "Réunion de pré-rentrée": "#8a8a84",
-  "Pré-rentrée": "#8a8a84"
+  "CM/TD": "#4F6E8A",          // le cas courant : ardoise, discret
+  "CM":    "#4E7D3A",          // cours magistral seul : vert
+  "TD":    "#A86F14",          // TD seul : ambre, distinct du CM
+  "Contrôle continu": "#B3392F",
+  "CC":    "#B3392F",
+  "Séminaire": "#7A4E8C",
+  "Perso":  "#3F7A8C",
+  "Réunion de pré-rentrée": "#7A6E5D",
+  "Pré-rentrée": "#7A6E5D"
 };
 const esc = v => String(v==null?"":v).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
-const catColor = c => CAT_COLORS[c] || "#8a8a84";
+const catColor = c => CAT_COLORS[c] || "#7A6E5D";
 
 const DAY_START = 8, DAY_END = 20;
 
@@ -524,11 +621,11 @@ const isPrimary = s => !isMuted(s);
 
 // Couleur de la barre : fixe pour les matières connues, stable (hachage) pour les
 // futures, neutre pour les créneaux sans module (forum, projet…).
-const EXTRA = ["#0f8b8d","#b5523b","#5a67d8","#9c6b30","#2e7d32","#ad3f8f"];
+const EXTRA = ["#993C1D","#4F6E8A","#12805C","#C0392B","#B26A00","#9C3F86","#3F7A8C","#6B7185"];
 function colorFor(s){
-  if (s.perso) return "#0f8b8d";
+  if (s.perso) return "#3F7A8C";
   if (s.module && COLORS[s.module]) return COLORS[s.module];
-  if (!s.module) return "#6b7a8c";
+  if (!s.module) return /projet de groupe/i.test(s.title || "") ? "#993C1D" : "#6B7185";
   let h = 0; for (const c of s.module) h = (h*31 + c.charCodeAt(0)) >>> 0;
   return EXTRA[h % EXTRA.length];
 }
@@ -797,9 +894,15 @@ function tick(){
 }
 setInterval(tick, 60000);
 document.addEventListener("visibilitychange", ()=>{ if(!document.hidden) tick(); });
-document.getElementById("prev").onclick=()=>move(-1);
-document.getElementById("next").onclick=()=>move(1);
-document.getElementById("today").onclick=()=>{cursor=dayToOpen();render();};
+let finEntree = 0;
+function entree(){
+  const w = document.querySelector(".wrap");
+  w.classList.remove("entree"); void w.offsetWidth; w.classList.add("entree");
+  clearTimeout(finEntree); finEntree = setTimeout(() => w.classList.remove("entree"), 600);
+}
+document.getElementById("prev").onclick=()=>{ move(-1); entree(); };
+document.getElementById("next").onclick=()=>{ move(1); entree(); };
+document.getElementById("today").onclick=()=>{cursor=dayToOpen();render();entree();};
 // ---------------------------------------------------------------- menu des secondaires
 const g = id => document.getElementById(id);   // `$` n'est défini que plus bas
 function listeMatieres(){
@@ -1326,7 +1429,7 @@ document.getElementById("grid").addEventListener("click", e => {
     e.stopPropagation();
     const card = mb.closest("[data-id]");
     // cours secondaire (grisé) : sa « couleur » est un gris, invisible sur un plan gris
-    const col = card.classList.contains("sec") ? "#e0562d" : (getComputedStyle(card).getPropertyValue("--c").trim() || "#e0562d");
+    const col = card.classList.contains("sec") ? "#993C1D" : (getComputedStyle(card).getPropertyValue("--c").trim() || "#993C1D");
     EDTPlan.open(mb.getAttribute("data-room"), col);
     return;
   }
@@ -1347,8 +1450,10 @@ window.applyData = function(d){
   rebuild();
   // Même règle dans les deux vues : on ouvre sur le prochain jour de cours.
   // Sinon, le week-end, la vue semaine resterait sur la semaine écoulée.
-  if(!cursor) cursor = dayToOpen();
+  const premiere = !cursor;
+  if(premiere) cursor = dayToOpen();
   render();
+  if(premiere) entree();
 };
 chargerProfs(); chargerRetouches(); chargerSec();
 // Choix des secondaires faits sur l'autre appareil : relus à chaque retour sur la page.
